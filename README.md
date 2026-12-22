@@ -5,7 +5,7 @@ usando a **Lei de Benford**: em muitos conjuntos de valores monetários que cobr
 o dígito inicial *d* aparece com probabilidade `log10(1 + 1/d)` (≈ 30,1% para o dígito 1 e ≈ 4,6% para o 9).
 Desvios grandes e sistemáticos podem sinalizar dados manipulados, erros de registro ou valores padronizados.
 
-> ⚠️ **Desvio de Benford não é prova de fraude.** É um indicador para priorizar auditorias. Veja
+> **Desvio de Benford não é prova de fraude.** É um indicador para priorizar auditorias. Veja
 > [Limitações](#limitações-e-uso-responsável).
 
 ## O que o projeto faz
