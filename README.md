@@ -30,7 +30,6 @@ Desvios grandes e sistemáticos podem sinalizar dados manipulados, erros de regi
 │   ├── plots.py            # gráficos de Benford e mapas de calor
 │   └── synthetic.py        # geradores de dados sintéticos
 ├── scripts/run_analysis.py # pipeline de linha de comando
-├── notebooks/analise_benford.ipynb
 ├── tests/test_benford.py   # testes automatizados (pytest)
 ├── data/                   # coloque a base em data/raw/ (não versionada)
 └── outputs/                # resultados gerados (não versionados)
