@@ -1,4 +1,3 @@
+# Prioriza Python nas estatísticas de linguagens do GitHub
+*.ipynb linguist-detectable=false
 *.py linguist-detectable=true
-web/** linguist-detectable=false
-*.html linguist-detectable=false
-.ipynb linguist-detectable=false
