@@ -6,9 +6,6 @@ __pycache__/
 venv/
 .pytest_cache/
 
-# Jupyter
-.ipynb_checkpoints/
-
 # Dados e resultados (não versionar bases grandes nem saídas geradas)
 data/raw/*
 !data/raw/.gitkeep
