@@ -1,3 +1,1 @@
-# Prioriza Python nas estatísticas de linguagens do GitHub
-*.ipynb linguist-detectable=false
-*.ipynb linguist-vendored
+*.ipynb linguist-language=Python
