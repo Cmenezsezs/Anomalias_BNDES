@@ -39,7 +39,7 @@ Desvios grandes e sistemáticos podem sinalizar dados manipulados, erros de regi
 ## Instalação
 
 ```bash
-git clone https://github.com/<seu-usuario>/benford-bndes-desembolsos.git
+git clone https://github.com/<Cmenezsezs>/benford-bndes-desembolsos.git
 cd benford-bndes-desembolsos
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements-dev.txt
