@@ -107,37 +107,11 @@ results["first"].summary   # χ², p-valor, MAD, conformidade...
 * **Filtro `valor ≥ 1000`**: escolha de projeto para garantir ao menos 4 dígitos inteiros e reduzir o efeito de
   ajustes de valor muito baixo. Não é uma exigência da Lei de Benford.
 
-## Correções
 
-| # | Problema no notebook | Correção |
-|---|---|---|
-| 1 | O "Parâmetro" impresso era `100 · Σ(p_obs − p_esp)²/p_esp`, ou seja, `100·χ²/n`. Não é comparável a valores críticos e muda com o tamanho da amostra. | χ² verdadeiro (`n · Σ…`), com gl, valor-p e valor crítico; MAD adicionado. |
-| 2 | O laço `for i in range(1, 10)` usava só as 9 primeiras linhas da tabela: no **2º dígito** descartava o dígito 9 e, nos **dois primeiros dígitos**, calculava só 10–18 (o "1,33" reportado ignorava 81 das 90 categorias). | Estatísticas calculadas sobre todas as categorias. |
-| 3 | `random` era importado só em células posteriores; `get_random_data`/`get_benford_data` davam `NameError` fora de ordem. | Geradores em `synthetic.py` com `numpy.random.default_rng` e semente. |
-| 4 | `get_benford_data` usava `range(1, n)` (perdia uma observação por dígito) e gerava só números de 4 dígitos. | Amostra log-uniforme, que segue Benford exatamente. |
-| 5 | Primeiro/segundo dígito via `str(n)[0]`/`str(n)[1]`: quebra com notação científica (`1e+16`), números < 1 (`'0.8'`) e inteiros de 1 dígito. | Extração por notação científica, válida para qualquer magnitude. |
-| 6 | Probabilidades de Benford digitadas à mão e arredondadas. | Calculadas por fórmula (exatas). |
-| 7 | Nome de coluna `'DESEMBOLSOS\n(R$)'` e valores com espaços (`'NORDESTE            '`) espalhados pelo código. | Normalização na leitura (`DESEMBOLSOS (R$)`, `NORDESTE`). |
-| 8 | Caminho do arquivo fixo → `FileNotFoundError`; células seguintes quebravam em cascata. | `--input`, mensagem de erro com instruções de download e modo `--demo`. |
-| 9 | Código de 20 subconjuntos × 3 testes copiado e colado. | Laço único em `run_analysis.py`, gerando CSVs e figuras. |
-| 10 | `ANO` e `MUNICÍPIO - CÓDIGO` tratados como variáveis numéricas nas estatísticas descritivas. | Descritivas só para desembolsos; códigos tratados como categorias. |
-| 11 | Gráficos por categoria: com > 12 categorias o `plt.bar` era desenhado duas vezes; `MUNICÍPIO` (4.273 categorias) ilegível; `unique()` + filtro O(n·k). | `groupby`, top-N, barras horizontais. |
-| 12 | Histogramas/violinos com cortes arbitrários (`!= 100000`, `< 100000`) e gráfico de Benford em ANSI no terminal. | Escala log10; gráficos de barras (observado) × linha (esperado) salvos em PNG. |
-| 13 | Dezenas de testes simultâneos sem correção. | Valor-p com correção de Bonferroni. |
+## Leitura dos resultados
 
-## Leitura dos resultados do notebook original
 
-O que os próprios resultados do notebook mostram (base de 2020, Nordeste, valores ≥ R$ 1.000):
 
-* Os valores mais frequentes da base são **padronizados**: R$ 100.000 (2.034 ocorrências), R$ 50.000 (1.992),
-  R$ 200.000 (1.198), R$ 150.000 (1.136) e R$ 30.000 (926).
-* No setor *Comércio e Serviços* (n = 4.419), o 2º dígito `0` aparece em 20,39% das linhas (esperado: 12,0%) e há
-  picos nos pares 10, 20, 30, 50, 60, 70 e 80. Em *Agropecuária*, o par `50` tem 4,22% (esperado: 0,86%).
-* Esse padrão é típico de **valores arredondados/limites de produto**, e não necessariamente de manipulação.
-  Para separar as hipóteses, rode com `--round-base 1000` e compare as variantes `completo` e `sem_redondos_1000`.
-
-> Os números acima vêm do notebook original; este repositório **não inclui os dados** e os resultados reais
-> devem ser regenerados por você com `scripts/run_analysis.py`.
 
 ## Limitações e uso responsável
 
