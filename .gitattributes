@@ -1,0 +1,4 @@
+*.py linguist-detectable=true
+web/** linguist-detectable=false
+*.html linguist-detectable=false
+Jupyter Notebook linguist-detectable=false
