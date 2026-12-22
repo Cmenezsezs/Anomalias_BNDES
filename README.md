@@ -107,7 +107,7 @@ results["first"].summary   # χ², p-valor, MAD, conformidade...
 * **Filtro `valor ≥ 1000`**: escolha de projeto para garantir ao menos 4 dígitos inteiros e reduzir o efeito de
   ajustes de valor muito baixo. Não é uma exigência da Lei de Benford.
 
-## Correções em relação ao notebook original
+## Correções
 
 | # | Problema no notebook | Correção |
 |---|---|---|
